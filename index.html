@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1000NOs — Colecciona el Rechazo</title>
+  <meta property="og:title" content="1000NOs — Colecciona el Rechazo">
+  <meta property="og:description" content="El NO ya lo tienes. Ahora ve a por el siguiente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #FF2D00;
+      --red-hover: #ff4422;
+      --yellow: #FFD100;
+      --bg: #080808;
+      --card: #111111;
+      --card2: #191919;
+      --border: #242424;
+      --text: #F5F5F5;
+      --muted: #666666;
+      --green-wa: #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(8,8,8,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.9rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .logo span { color: var(--red); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-count {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-count strong {
+      color: var(--yellow);
+      font-size: 1rem;
+      font-family: 'Bebas Neue', cursive;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-btn {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.25rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: var(--red-hover); }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    .counter-block {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .counter {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(9rem, 24vw, 20rem);
+      line-height: 0.82;
+      color: var(--text);
+      display: block;
+      letter-spacing: -0.02em;
+      transition: color 0.15s ease, transform 0.15s ease;
+      user-select: none;
+    }
+    .counter.bump {
+      color: var(--yellow);
+      transform: scale(1.04);
+    }
+
+    .counter-sub {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 0.75rem;
+    }
+
+    /* ── PROGRESS ─────────────────────────────────── */
+    .progress-wrap {
+      max-width: 560px;
+      margin: 2.5rem auto 0;
+      padding: 0 2rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+    .progress-meta span {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .progress-meta strong {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.3rem;
+      color: var(--yellow);
+    }
+
+    .track {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red) 0%, var(--yellow) 100%);
+      border-radius: 3px;
+      transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      min-width: 0;
+    }
+
+    /* ── QUOTE ────────────────────────────────────── */
+    .quote-wrap {
+      max-width: 480px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+      text-align: center;
+    }
+    .quote {
+      font-family: 'DM Sans', sans-serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.65;
+      min-height: 2.5rem;
+      transition: opacity 0.35s ease;
+    }
+
+    /* ── MILESTONE ────────────────────────────────── */
+    .milestone-wrap {
+      max-width: 560px;
+      margin: 0 auto 1.5rem;
+      padding: 0 2rem;
+      display: none;
+    }
+    .milestone-wrap.show {
+      display: block;
+      animation: slideDown 0.4s ease;
+    }
+    .milestone-inner {
+      background: var(--yellow);
+      border-radius: 6px;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .milestone-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .milestone-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0A0A0A;
+      line-height: 1.4;
+    }
+
+    /* ── ADD BUTTON ───────────────────────────────── */
+    .add-wrap {
+      text-align: center;
+      padding: 1rem 2rem 1.5rem;
+    }
+    .btn-add {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.7rem;
+      letter-spacing: 0.15em;
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 0.9rem 3.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-add:hover { background: var(--red-hover); transform: translateY(-2px); }
+    .btn-add:active { transform: scale(0.98); }
+
+    /* ── FORM ─────────────────────────────────────── */
+    .form-wrap {
+      max-width: 560px;
+      margin: 0 auto 1.5rem;
+      padding: 0 2rem;
+      display: none;
+    }
+    .form-wrap.open {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.75rem;
+    }
+    .form-label {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.85rem 1rem;
+      resize: vertical;
+      min-height: 90px;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--red); }
+    .form-input::placeholder { color: #333; }
+
+    .form-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
+    }
+    .btn-confirm {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.25rem;
+      letter-spacing: 0.1em;
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 0.7rem 2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      flex: 1;
+      transition: background 0.2s;
+    }
+    .btn-confirm:hover { background: var(--red-hover); }
+    .btn-cancel {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.7rem 1.25rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-cancel:hover { color: var(--text); border-color: #444; }
+
+    /* ── LIST ─────────────────────────────────────── */
+    .list-wrap {
+      max-width: 560px;
+      margin: 1rem auto 0;
+      padding: 0 2rem 5rem;
+    }
+    .list-head {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .rejection-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-6px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .item-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.5rem;
+      color: var(--red);
+      min-width: 2.75rem;
+      line-height: 1;
+      padding-top: 1px;
+    }
+    .item-body { flex: 1; }
+    .item-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 0.2rem;
+    }
+    .item-date { font-size: 0.72rem; color: var(--muted); }
+
+    .item-del {
+      background: none;
+      border: none;
+      color: var(--border);
+      cursor: pointer;
+      padding: 4px 6px;
+      font-size: 0.85rem;
+      line-height: 1;
+      border-radius: 3px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .item-del:hover { color: var(--red); background: rgba(255,45,0,0.08); }
+
+    /* empty state */
+    .empty {
+      text-align: center;
+      padding: 3.5rem 0;
+      color: var(--muted);
+    }
+    .empty-icon { font-size: 2.5rem; margin-bottom: 0.75rem; display: block; }
+    .empty-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+    .empty-sub { font-size: 0.85rem; }
+
+    /* ── SHARE ────────────────────────────────────── */
+    .share-wrap {
+      text-align: center;
+      padding: 1.75rem 2rem;
+      border-top: 1px solid var(--border);
+      margin: 0 2rem;
+    }
+    .btn-share {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      background: var(--green-wa);
+      color: white;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-share:hover { background: #1ebe5a; transform: translateY(-1px); }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    footer a { color: var(--red); text-decoration: none; }
+
+    /* ── CONFETTI ─────────────────────────────────── */
+    #c-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── TOAST ────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 1000;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="c-canvas"></canvas>
+
+<div class="toast" id="toast"></div>
+
+<nav>
+  <div class="logo">1000<span>NOs</span></div>
+  <div class="nav-right">
+    <div class="nav-count">
+      <strong id="nav-num">0</strong> / 1000 rechazos
+    </div>
+    <button class="nav-btn" onclick="openForm()">+ Anotar NO</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-pill">Colecciona el rechazo · Vence el miedo</div>
+    <div class="counter-block">
+      <span class="counter" id="counter">0</span>
+      <div class="counter-sub">rechazos acumulados</div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>Progreso hacia los 1000</span>
+      <strong id="pct">0%</strong>
+    </div>
+    <div class="track">
+      <div class="fill" id="fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- QUOTE -->
+  <div class="quote-wrap">
+    <p class="quote" id="quote"></p>
+  </div>
+
+  <!-- MILESTONE -->
+  <div class="milestone-wrap" id="milestone">
+    <div class="milestone-inner">
+      <span class="milestone-icon" id="m-icon">🎯</span>
+      <p class="milestone-text" id="m-text"></p>
+    </div>
+  </div>
+
+  <!-- ADD -->
+  <div class="add-wrap">
+    <button class="btn-add" id="btn-add" onclick="toggleForm()">+ ANOTAR UN NO</button>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-wrap" id="form-wrap">
+    <div class="form-card">
+      <label class="form-label" for="r-input">¿Qué intentaste? (opcional)</label>
+      <textarea class="form-input" id="r-input"
+        placeholder="Ej: Pedí un descuento en la tienda y me dijeron que no. Pedí hablar con el jefe de ventas y me rechazaron..."></textarea>
+      <div class="form-row">
+        <button class="btn-confirm" onclick="addRejection()">ANOTAR ESTE NO ✓</button>
+        <button class="btn-cancel" onclick="toggleForm()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div class="list-wrap">
+    <div class="list-head" id="list-head">Últimos rechazos</div>
+    <div id="list"></div>
+  </div>
+
+  <!-- SHARE -->
+  <div class="share-wrap">
+    <button class="btn-share" onclick="shareWA()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Compartir mi progreso en WhatsApp
+    </button>
+  </div>
+</main>
+
+<footer>
+  Hecho con valentía · <a href="#">1000NOs</a> · El NO ya lo tienes siempre · Powered by Efecto Bermu
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────
+const KEY = '1000nos_v1';
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || { list: [] }; }
+  catch { return { list: [] }; }
+}
+function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+
+// ── QUOTES ─────────────────────────────────────────────────
+const QUOTES = [
+  '"El NO ya lo tienes antes de intentarlo."',
+  '"Cada NO te acerca un paso más al SÍ."',
+  '"Los rechazos son el precio de entrada al éxito."',
+  '"No te rechazaron a ti. Rechazaron el momento."',
+  '"JK Rowling fue rechazada 12 veces. En el 13 cambió el mundo."',
+  '"Cada NO es una cicatriz de batalla. Colecciónalas con orgullo."',
+  '"El miedo al rechazo duele más que el rechazo mismo."',
+  '"¿El peor escenario? Un NO. Ya lo tenías. Inténtalo."',
+  '"La valentía no es ausencia de miedo. Es actuar con él encima."',
+  '"Michael Jordan no entró en el equipo universitario la primera vez."',
+  '"Un NO hoy es datos para tu próximo SÍ."',
+  '"Coleccionar NOs es el deporte de los valientes."',
+  '"La persona con más rechazos es la que más intentó."',
+  '"Tu zona de confort tiene paredes de cartón. Empújalas."',
+  '"Nadie recuerda los intentos fallidos. Recuerdan al que no paró."',
+  '"El éxito es ir de fracaso en fracaso sin perder el entusiasmo." — Churchill',
+  '"Sólo hay una forma de evitar las críticas: no hacer nada." — Aristóteles',
+  '"El único fracaso real es no intentarlo."',
+];
+
+let qIdx = Math.floor(Math.random() * QUOTES.length);
+
+function rotateQuote() {
+  const el = document.getElementById('quote');
+  el.style.opacity = '0';
+  setTimeout(() => {
+    qIdx = (qIdx + 1) % QUOTES.length;
+    el.textContent = QUOTES[qIdx];
+    el.style.opacity = '1';
+  }, 350);
+}
+
+// ── MILESTONES ─────────────────────────────────────────────
+const MS = {
+  1:    { icon:'🎯', text:'¡Empezaste! El primer NO siempre es el más difícil.' },
+  10:   { icon:'🔥', text:'¡10 NOs! Ya estás en movimiento. No pares.' },
+  25:   { icon:'⚡', text:'¡25 NOs! Estás calentando motores en serio.' },
+  50:   { icon:'💪', text:'¡50 NOs! La mitad del camino a la primera centena.' },
+  100:  { icon:'🏅', text:'¡100 NOs! Eres oficialmente una persona valiente.' },
+  250:  { icon:'🚀', text:'¡250 NOs! Estás en la élite del coraje.' },
+  500:  { icon:'⭐', text:'¡MITAD DEL CAMINO! 500 NOs y la historia no para aquí.' },
+  750:  { icon:'🦁', text:'¡750 NOs! Casi leyenda. Tres cuartos del camino.' },
+  1000: { icon:'🏆', text:'¡LO LOGRASTE! 1000 NOs. Eres absolutamente imparable.' },
+};
+
+function showMilestone(n) {
+  const m = MS[n];
+  if (!m) return;
+  document.getElementById('m-icon').textContent = m.icon;
+  document.getElementById('m-text').textContent = m.text;
+  const el = document.getElementById('milestone');
+  el.classList.add('show');
+  launchConfetti(true);
+  setTimeout(() => el.classList.remove('show'), 7000);
+}
+
+// ── CONFETTI ───────────────────────────────────────────────
+function launchConfetti(big) {
+  const canvas = document.getElementById('c-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const COLORS = ['#FF2D00','#FFD100','#F5F5F5','#FF6B35','#FFC200'];
+  const count = big ? 140 : 40;
+  const cx = canvas.width / 2;
+  const cy = big ? -10 : canvas.height * 0.28;
+  const particles = [];
+
+  for (let i = 0; i < count; i++) {
+    const angle = big ? Math.random() * Math.PI * 2 : Math.random() * Math.PI * 2;
+    const speed = big ? Math.random() * 5 + 2 : Math.random() * 6 + 3;
+    particles.push({
+      x: big ? Math.random() * canvas.width : cx,
+      y: cy,
+      w: Math.random() * 9 + 4,
+      h: Math.random() * 5 + 3,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      vx: big ? Math.random() * 4 - 2 : Math.cos(angle) * speed,
+      vy: big ? Math.random() * 4 + 2 : Math.sin(angle) * speed - 2,
+      rot: Math.random() * 360,
+      rotS: Math.random() * 6 - 3,
+      alpha: 1,
+    });
+  }
+
+  let f = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.08; p.rot += p.rotS;
+      if (p.y > canvas.height * 0.65) p.alpha -= 0.025;
+      if (p.alpha > 0 && p.y < canvas.height + 20) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      }
+    }
+    if (alive && f < 220) { f++; requestAnimationFrame(tick); }
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  tick();
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+// ── RENDER ─────────────────────────────────────────────────
+function render() {
+  const d = load();
+  const n = d.list.length;
+
+  // counter
+  document.getElementById('counter').textContent = n;
+  document.getElementById('nav-num').textContent = n;
+
+  // progress
+  const pct = Math.min(100, (n / 1000) * 100);
+  document.getElementById('fill').style.width = pct.toFixed(1) + '%';
+  document.getElementById('pct').textContent = pct.toFixed(1) + '%';
+
+  // list header
+  document.getElementById('list-head').textContent =
+    n > 0 ? `Últimos rechazos registrados (${n} en total)` : 'Rechazos recientes';
+
+  // list items
+  const listEl = document.getElementById('list');
+  if (n === 0) {
+    listEl.innerHTML = `
+      <div class="empty">
+        <span class="empty-icon">🎯</span>
+        <p class="empty-title">Aún no hay rechazos registrados</p>
+        <p class="empty-sub">¡El primero siempre es el más difícil!</p>
+      </div>`;
+    return;
+  }
+
+  const reversed = [...d.list].reverse().slice(0, 15);
+  listEl.innerHTML = reversed.map((r, i) => {
+    const realIdx = n - 1 - i;
+    const num = n - i;
+    return `
+      <div class="rejection-item">
+        <span class="item-num">#${num}</span>
+        <div class="item-body">
+          <p class="item-text">${r.text ? escHtml(r.text) : '<em style="color:var(--muted)">NO registrado sin descripción</em>'}</p>
+          <p class="item-date">${r.date}</p>
+        </div>
+        <button class="item-del" onclick="del(${realIdx})" title="Eliminar">✕</button>
+      </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── ACTIONS ────────────────────────────────────────────────
+let formOpen = false;
+
+function openForm() {
+  if (!formOpen) toggleForm();
+}
+
+function toggleForm() {
+  formOpen = !formOpen;
+  const fw = document.getElementById('form-wrap');
+  const btn = document.getElementById('btn-add');
+  if (formOpen) {
+    fw.classList.add('open');
+    btn.textContent = '✕ CANCELAR';
+    setTimeout(() => document.getElementById('r-input').focus(), 50);
+  } else {
+    fw.classList.remove('open');
+    btn.textContent = '+ ANOTAR UN NO';
+  }
+}
+
+function addRejection() {
+  const input = document.getElementById('r-input');
+  const text = input.value.trim();
+  const d = load();
+
+  const now = new Date();
+  const date = now.toLocaleDateString('es-ES', {
+    day:'numeric', month:'short', year:'numeric',
+    hour:'2-digit', minute:'2-digit'
+  });
+
+  d.list.push({ text: text || null, date });
+  save(d);
+
+  // bump animation
+  const ctr = document.getElementById('counter');
+  ctr.classList.add('bump');
+  setTimeout(() => ctr.classList.remove('bump'), 300);
+
+  // milestone or small confetti
+  if (MS[d.list.length]) {
+    showMilestone(d.list.length);
+  } else {
+    launchConfetti(false);
+    toast('¡NO anotado! 💪 Sigue así.');
+  }
+
+  rotateQuote();
+  input.value = '';
+  toggleForm();
+  render();
+}
+
+function del(idx) {
+  const d = load();
+  d.list.splice(idx, 1);
+  save(d);
+  render();
+  toast('Rechazo eliminado.');
+}
+
+function shareWA() {
+  const d = load();
+  const n = d.list.length;
+  const pct = ((n / 1000) * 100).toFixed(1);
+  const msg = `🎯 *1000NOs* — Llevo ${n} rechazos registrados (${pct}% hacia los 1000).\n\nColeccionar rechazos es el deporte de los valientes. ¿Te atreves a contar los tuyos?\n\n💪 El NO ya lo tienes siempre. ¡A por el siguiente!`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ── INIT ───────────────────────────────────────────────────
+document.getElementById('quote').textContent = QUOTES[qIdx];
+setInterval(rotateQuote, 9000);
+render();
+
+// Enter key to submit
+document.getElementById('r-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) addRejection();
+});
+</script>
+</body>
+</html>
